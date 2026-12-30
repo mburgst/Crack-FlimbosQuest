@@ -1,5 +1,9 @@
 # Flimbo's Quest Ultimate (C64 crack, NewMenu-r4)
 
+![Platform](https://img.shields.io/badge/Commodore_64-PAL_%2F_NTSC-5547a3)
+
+[Project page](https://mburgst.github.io/projects/crack-flimbosquest/) · [All projects](https://mburgst.github.io/)
+
 A from-scratch crack of **Flimbo's Quest** (System 3, 1990) for the Commodore 64,
 rebuilt from a preserved original disk capture. The TIMEX-SYSTEM 3.0 protected loader
 is replaced by Krill's loader, and a trainer menu, trainer keys during play, a game
@@ -133,3 +137,8 @@ Player documentation as text: [`README.txt`](README.txt) and `Docs/GAME-GUIDE.tx
 - Third-party tools keep their own licenses under `tools/vendor/`.
 
 Our own code (crack, loader glue, trainers, menu, guide, fixes, build and test tools) is under the MIT license, see [LICENSE](LICENSE). It does not cover the original game, its graphics, music and data, or the third-party tools, which keep their own rights. This is a preservation and hobby project.
+
+## Related projects
+
+- [TrainerMenuKit](https://github.com/mburgst/TrainerMenuKit) — Build a joystick-driven menu.
+- [Katakis](https://github.com/mburgst/Crack-Katakis) — Read about the two-player fixes, eight trainer options and the single disk side layout for the 1988 Rainbow Arts shooter.
