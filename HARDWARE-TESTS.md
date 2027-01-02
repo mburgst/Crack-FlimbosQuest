@@ -38,3 +38,16 @@ nie das einzige Exemplar.
 - [ ] SD2IEC oder Modul: der Lader fällt auf KERNAL zurück, Spiel läuft trotzdem
 - [ ] D81 auf einer echten 1581
 - [ ] NTSC-C64 mit der NTSC-Diskette: Musik und Spieltempo wie auf PAL
+
+## EasyFlash-Modul
+
+Datei: `Dist/FlimbosQuest-Ultimate-NewMenu-r4-EasyFlash.crt`. Auf einem EasyFlash 3 in einen EasyFlash-Slot schreiben, auf einem EasyFlash mit EasyProg.
+Bitte Modultyp, C64-Modell und PAL oder NTSC notieren.
+
+- [ ] Schreiben und Prüfen mit EasyProg ohne Fehler
+- [ ] Einschalten: Trainermenü erscheint ohne Laufwerk, Bild ruhig
+- [ ] D zeigt die Anleitung, alle Seiten lesbar, Rücksprung ins Menü
+- [ ] F3 zeigt die Story, Musik ohne Aussetzer
+- [ ] Mit ← durch alle sieben Welten, danach kommt der Abspann
+- [ ] Auf PAL und NTSC startet jeweils die passende Fassung in normaler Geschwindigkeit
+- [ ] C=, Q oder RUN/STOP beim Einschalten gedrückt: normaler C64

@@ -34,6 +34,14 @@ was used; all game code, graphics, sound, story and levels are the original ones
 
 `LOAD"*",8,1` and `RUN`, joystick in port 2.
 
+## EasyFlash
+
+`Dist/FlimbosQuest-Ultimate-NewMenu-r4-EasyFlash.crt` is the whole game as an EasyFlash cartridge, for an EasyFlash 3 (EasyFlash slot) or an EasyFlash.
+One cartridge holds the PAL and the NTSC game and starts the right one. Nothing is saved, as on the disks. No disk drive is needed. C=, Q or RUN/STOP held while switching on gives a normal C64.
+
+Files are packed with Dali and loaded by [EasyFlashKit](https://github.com/mburgst/EasyFlashKit) while interrupts go on.
+Build: `python tools/build_easyflash.py` after `TrainerMenu/build_newmenu.py`. Tests: `TrainerMenu/run_easyflash.sh` runs the scripts of the disks from the cartridge: menu, game start, story and the playthrough of all seven worlds. That and `TrainerMenu/test_guide.py pal|ntsc crt` passed on PAL and NTSC. VICE only so far, not tested on a real EasyFlash or EasyFlash 3.
+
 ## Keys
 
 | Trainer menu | |

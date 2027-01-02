@@ -1,6 +1,6 @@
 """All seven worlds in one run with the trainer keys, on the NewMenu-r4 disks.
 
-python TrainerMenu/test_playthrough.py pal|ntsc [d64|d81]
+python TrainerMenu/test_playthrough.py pal|ntsc [d64|d81|crt]
 
 Boots like run_wordkey.sh (qualify_ultimate_game.py with the new menu: trainers on,
 all six options, world 1) and goes on in the same VICE, without snapshot restores, so
@@ -15,6 +15,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT/'tests'))
 sys.path.insert(0, str(HERE))
 os.environ.setdefault('FLIMBO_MENU_BUILD', 'Build/Guide')
+if sys.argv[2:] == ['crt']: import cart_vice  # noqa: E402,F401
 import newmenu_input  # noqa: E402
 sys.modules['frontend_input'] = newmenu_input
 import qualify_ultimate_game as Q  # noqa: E402
@@ -29,6 +30,8 @@ region = machine.upper()
 out = ROOT/'Build/Guide/qual'/f'playthrough-{machine}-{kind}'
 image = ROOT/f'Build/Guide/{region}/FlimbosQuest-Ultimate-Krill-{region}-NewMenu-r4.{kind}'
 build = ROOT/f'Build/Guide/Krill-{region}'
+if kind == 'crt':
+    image, build = ROOT/'Dist/FlimbosQuest-Ultimate-NewMenu-r4-EasyFlash.crt', ROOT/f'Build/EasyFlash/Krill-{region}'
 import re
 OPTIONS = int(re.search(r'trainer_options_runtime\s*=\s*\$([0-9a-fA-F]+)', (build/'trainer-engine-labels.txt').read_text())[1], 16)
 checks = []
@@ -75,8 +78,8 @@ def playthrough(v):
         pc = v.registers()['PC']; seen.append(hex(pc))
         v.screenshot(out/f'end{i:02d}.png')
     # the closing story screen ("PRESS FIRE TO CONTINUE") waits in a loop at $9699-$96a0
-    end = int(seen[-1], 16)
-    check('after world 7 the closing story screen waits for fire (end00-end11)', 0x9699 <= end <= 0x96a0, dict(pcs=seen, world=byte(WORLD)))
+    ends = [int(p, 16) for p in seen[-4:]]     # one sample can hit the music interrupt
+    check('after world 7 the closing story screen waits for fire (end00-end11)', any(0x9699 <= e <= 0x96a0 for e in ends), dict(pcs=seen, world=byte(WORLD)))
 
 
 class Vice(Q.HiddenViceBinary):

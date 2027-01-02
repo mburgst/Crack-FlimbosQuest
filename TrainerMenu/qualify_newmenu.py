@@ -10,6 +10,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'tests'))
 sys.path.insert(0, str(HERE))
+if any(a.endswith('.crt') for a in sys.argv):
+    import cart_vice  # noqa: E402,F401
 import newmenu_input  # noqa: E402
 sys.modules['frontend_input'] = newmenu_input
 

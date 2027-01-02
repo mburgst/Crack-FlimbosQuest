@@ -1,4 +1,4 @@
-"""Hidden-VICE check of the game guide: python TrainerMenu/test_guide.py pal|ntsc
+"""Hidden-VICE check of the game guide: python TrainerMenu/test_guide.py pal|ntsc [crt]
 Boots the disk, sets trainers, turns all eight pages with the stick, returns with D and
 compares every page with game-docs.asm; the menu choices must survive."""
 from pathlib import Path
@@ -7,6 +7,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 os.environ.setdefault('FLIMBO_MENU_BUILD', 'Build/Guide')
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT.parent / 'TrainerMenuKit/tests'))
+CART = sys.argv[2:] == ['crt']
+if CART: import cart_vice  # noqa: E402,F401
 import newmenu_input as menu  # noqa: E402
 from hidden_vice import HiddenViceBinary  # noqa: E402
 VICE = Path(r'C:\C64\Tools\GTK3VICE-3.10-win64\bin\x64sc.exe')
@@ -22,6 +24,11 @@ def main(machine):
     disk = ROOT / f'Build/Guide/{tag}/FlimbosQuest-Ultimate-Krill-{tag}-NewMenu-r4.d64'
     l = menu.frontend_labels(ROOT / ('Build/Guide/Krill-' + tag))
     text = re.findall(r'^Line\("(.*)"\)', (HERE / 'game-docs.asm').read_text(), re.M)
+    if CART:
+        out = ROOT / 'Build/EasyFlash/qual' / ('guide-' + machine); out.mkdir(parents=True, exist_ok=True)
+        disk = ROOT / 'Dist/FlimbosQuest-Ultimate-NewMenu-r4-EasyFlash.crt'
+        l = menu.frontend_labels(ROOT / ('Build/EasyFlash/Krill-' + tag))
+        text = re.findall(r'^Line\("(.*)"\)', (ROOT / 'Build/EasyFlash/game-docs.asm').read_text(), re.M)
     ok = True
 
     def check(name, good, detail=''):

@@ -3,6 +3,11 @@
 Newest first. Older disks (Bitfire editions, NewMenu up to r3, tester packs) are in the
 Git history.
 
+## EasyFlash version (2027-01-02, disks unchanged)
+
+New `Dist/FlimbosQuest-Ultimate-NewMenu-r4-EasyFlash.crt`. One cartridge holds the PAL and the NTSC game and starts the right one. Nothing is saved, as on the disks.
+Build: `python tools/build_easyflash.py` after `TrainerMenu/build_newmenu.py`. `TrainerMenu/run_easyflash.sh` runs the scripts of the disks from the cartridge: menu, game start, story and the playthrough of all seven worlds. That and `TrainerMenu/test_guide.py pal|ntsc crt` passed on PAL and NTSC. VICE only so far, not tested on a real EasyFlash or EasyFlash 3.
+
 ## Tests (2026-12-25, disks unchanged)
 
 New `TrainerMenu/test_playthrough.py`: a complete playthrough of r4 in one hidden VICE
